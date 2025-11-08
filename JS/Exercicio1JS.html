@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Par ou Ímpar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 40px;
+      text-align: center;
+    }
+    .container {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 350px;
+      margin: auto;
+      padding: 30px 20px 24px;
+    }
+    input[type="number"] {
+    padding: 8px;
+    width: 200px;        
+    font-size: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center;
+    }
+    button {
+      padding: 8px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 4px;
+      background: #246dd6;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #1556b0;
+    }
+    .resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Verifique se o número é Par ou Ímpar</h2>
+    <input type="number" id="numero" placeholder="Digite um número">
+    <br>
+    <button onclick="verificarParImpar()">Verificar</button>
+    <div class="resultado" id="resultado"></div>
+  </div>
+  <script>
+    function verificarParImpar() {
+      const numero = document.getElementById('numero').value;
+      const resultado = document.getElementById('resultado');
+      if (numero === "") {
+        resultado.textContent = "Por favor, digite um número.";
+        return;
+      }
+      if (isNaN(numero)) {
+        resultado.textContent = "Digite apenas números.";
+        return;
+      }
+      if (Number(numero) % 2 === 0) {
+        resultado.textContent = `O número ${numero} é par.`;
+      } else {
+        resultado.textContent = `O número ${numero} é ímpar.`;
+      }
+    }
+  </script>
+</body>
+</html>

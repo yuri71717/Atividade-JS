@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Faixa Etária</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 40px;
+      text-align: center;
+    }
+    .container {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 350px;
+      margin: auto;
+      padding: 30px 20px 24px;
+    }
+    input[type="number"] {
+    padding: 8px;
+    width: 200px;        
+    font-size: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center;
+    }
+    button {
+      padding: 8px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 4px;
+      background: #246dd6;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #1556b0;
+    }
+    .resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: 500;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Descubra sua faixa etária</h2>
+    <input type="number" id="idade" placeholder="Digite sua idade">
+    <br>
+    <button onclick="verificarFaixaEtaria()">Verificar</button>
+    <div class="resultado" id="resultado"></div>
+  </div>
+  <script>
+    function verificarFaixaEtaria() {
+      const idade = document.getElementById('idade').value;
+      const resultado = document.getElementById('resultado');
+      if (idade === "") {
+        resultado.textContent = "Por favor, digite sua idade.";
+        return;
+      }
+      const idadeNum = Number(idade);
+      if (isNaN(idadeNum) || idadeNum < 0) {
+        resultado.textContent = "Digite uma idade válida.";
+        return;
+      }
+      let faixa = "";
+      if (idadeNum >= 0 && idadeNum <= 12) {
+        faixa = "Criança";
+      } else if (idadeNum >= 13 && idadeNum <= 17) {
+        faixa = "Adolescente";
+      } else if (idadeNum >= 18 && idadeNum <= 59) {
+        faixa = "Adulto";
+      } else if (idadeNum >= 60) {
+        faixa = "Idoso";
+      }
+      resultado.textContent = `Você é ${faixa}.`;
+    }
+  </script>
+</body>
+</html>
